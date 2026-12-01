@@ -20,7 +20,7 @@ export const SALE = {
   // What the sale product charges at Teachable checkout (Nick, 2026-11-06).
   price: 249,
   // Teachable sale product. Regular product stays in ENROLL_URL.
-  enrollUrl: "https://bfr-pros.teachable.com/purchase?product_id=6905863&affcode=626725_rzfv6exi",
+  enrollUrl: "https://bfr-pros.teachable.com/purchase?product_id=6934435&affcode=626725_rzfv6exi",
   // Starts Nov 1 00:00 US Eastern (EDT), ends Nov 30 23:59:59 US Eastern (EST).
   startsAt: Date.parse("2026-11-01T00:00:00-04:00"),
   endsAt: Date.parse("2026-12-01T00:00:00-05:00"),

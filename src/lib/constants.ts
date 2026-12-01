@@ -3,14 +3,14 @@
 // it lives here too. Update in one place, change the whole site.
 
 export const ENROLL_URL =
-  "https://bfr-pros.teachable.com/purchase?product_id=4010083&affcode=626725_rzfv6exi";
+  "https://bfr-pros.teachable.com/purchase?product_id=6934435&affcode=626725_rzfv6exi";
 
 // Checkout URL for the /certification campaign LP. Unified with ENROLL_URL on
 // 2026-05-22: Pascal restructured the Teachable product, so every CTA site-wide
 // now routes to the same direct-purchase link. Kept as a separate export so the
 // campaign components don't need to be re-pointed; both resolve identically.
 export const CERTIFICATION_ENROLL_URL =
-  "https://bfr-pros.teachable.com/purchase?product_id=4010083&affcode=626725_rzfv6exi";
+  "https://bfr-pros.teachable.com/purchase?product_id=6934435&affcode=626725_rzfv6exi";
 
 // Lead-capture POST endpoint (default `mailto:` so the static site works
 // immediately without an external service). When MailerLite / GoHighLevel is
