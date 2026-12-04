@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { OTHER, PROFESSIONS, resolveProfession } from "@/lib/professions";
 
@@ -41,6 +41,9 @@ export default function NewsletterForm() {
   const [profession, setProfession] = useState("");
   const [professionOther, setProfessionOther] = useState("");
   const [company, setCompany] = useState(""); // honeypot
+  // Form mount time; the server drops posts made faster than a person can
+  // fill the form (src/lib/signupGuard.ts).
+  const mountedAt = useRef(Date.now());
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -62,6 +65,7 @@ export default function NewsletterForm() {
           email,
           profession: resolvedProfession,
           company,
+          elapsedMs: Date.now() - mountedAt.current,
         }),
       });
       if (res.ok) {

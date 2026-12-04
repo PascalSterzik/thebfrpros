@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { guardSignup } from "@/lib/signupGuard";
 
 // POST /api/newsletter
 // Upserts the footer newsletter subscriber into the MailerLite newsletter
@@ -57,6 +58,18 @@ export async function POST(req: Request) {
 
   // Honeypot: humans never see/fill `company`; bots do. Pretend success, drop it.
   if (clamp(payload.company)) {
+    return NextResponse.json({ ok: true });
+  }
+
+  // Bot guard (BotID + minimum fill time), see src/lib/signupGuard.ts. A
+  // BotID hit gets a 403 so a wrongly flagged person still sees the retry
+  // message; a too-fast post is a script, so it gets the same fake success
+  // as the honeypot and learns nothing.
+  const guard = await guardSignup(req, payload, "newsletter");
+  if (!guard.ok) {
+    if (guard.reason === "botid") {
+      return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+    }
     return NextResponse.json({ ok: true });
   }
 

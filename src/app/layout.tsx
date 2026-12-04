@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { DM_Sans, EB_Garamond } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { BotIdClient } from "botid/client";
 import { GA_MEASUREMENT_ID } from "@/lib/constants";
 import "./globals.css";
 import SaleBanner from "@/components/shared/SaleBanner";
 import { isSaleActive } from "@/lib/sale";
+import { BOT_PROTECTED_ROUTES } from "@/lib/botProtectedRoutes";
 
 // Compacta Bold is The BFR Pros' brand display font (self-hosted from Assets/Fonts).
 const fontDisplay = localFont({
@@ -96,6 +98,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fontDisplay.variable} ${fontBody.variable} ${fontQuote.variable}`}>
+      <head>
+        {/* Vercel BotID: invisible bot check on the opt-in routes (task 18898). */}
+        <BotIdClient protect={[...BOT_PROTECTED_ROUTES]} />
+      </head>
       <body>
         {/* Site-wide sale bar (src/lib/sale.ts). Renders nothing outside the sale window. */}
         <SaleBanner initialActive={isSaleActive()} />
