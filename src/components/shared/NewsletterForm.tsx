@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { OTHER, PROFESSIONS, resolveProfession } from "@/lib/professions";
+import TurnstileWidget, { waitForToken } from "@/components/shared/TurnstileWidget";
 
 // Sitewide newsletter opt-in, rendered inside the shared Footer.
 //
@@ -44,6 +45,9 @@ export default function NewsletterForm() {
   // Form mount time; the server drops posts made faster than a person can
   // fill the form (src/lib/signupGuard.ts).
   const mountedAt = useRef(Date.now());
+  // Cloudflare Turnstile token (src/lib/signupGuard.ts); bump tsReset for a fresh one.
+  const tokenRef = useRef<string | null>(null);
+  const [tsReset, setTsReset] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -55,6 +59,7 @@ export default function NewsletterForm() {
     const resolvedProfession = resolveProfession(profession, professionOther);
 
     setStatus("sending");
+    const turnstileToken = await waitForToken(() => tokenRef.current);
     try {
       const res = await fetch("/api/newsletter", {
         method: "POST",
@@ -66,6 +71,7 @@ export default function NewsletterForm() {
           profession: resolvedProfession,
           company,
           elapsedMs: Date.now() - mountedAt.current,
+          turnstileToken,
         }),
       });
       if (res.ok) {
@@ -74,8 +80,10 @@ export default function NewsletterForm() {
         return;
       }
       setStatus("error");
+      setTsReset((n) => n + 1);
     } catch {
       setStatus("error");
+      setTsReset((n) => n + 1);
     }
   }
 
@@ -200,6 +208,15 @@ export default function NewsletterForm() {
           onChange={(e) => setCompany(e.target.value)}
         />
       </div>
+
+      <TurnstileWidget
+        onToken={(t) => {
+          tokenRef.current = t;
+        }}
+        resetKey={tsReset}
+        theme="dark"
+        className="sm:col-span-2"
+      />
 
       <div className="sm:col-span-2">
         <button

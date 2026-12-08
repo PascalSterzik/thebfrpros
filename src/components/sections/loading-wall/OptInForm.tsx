@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
 import { OTHER, PROFESSIONS, resolveProfession } from "@/lib/professions";
+import TurnstileWidget, { waitForToken } from "@/components/shared/TurnstileWidget";
 
 // The single opt-in form for /the-loading-wall. One job: drop the visitor into
 // the MailerLite "The Loading Wall" group via the server route, then deliver
@@ -70,6 +71,9 @@ export default function OptInForm({
   // Form mount time; the server drops posts made faster than a person can
   // fill the form (src/lib/signupGuard.ts).
   const mountedAt = useRef(Date.now());
+  // Cloudflare Turnstile token (src/lib/signupGuard.ts); bump tsReset for a fresh one.
+  const tokenRef = useRef<string | null>(null);
+  const [tsReset, setTsReset] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -83,6 +87,7 @@ export default function OptInForm({
     const source = ctaSource ? `${location}-via-${ctaSource}` : location;
 
     setStatus("sending");
+    const turnstileToken = await waitForToken(() => tokenRef.current);
     try {
       const res = await fetch("/api/the-loading-wall", {
         method: "POST",
@@ -94,6 +99,7 @@ export default function OptInForm({
           profession: resolvedProfession,
           company,
           elapsedMs: Date.now() - mountedAt.current,
+          turnstileToken,
           source,
         }),
       });
@@ -108,8 +114,10 @@ export default function OptInForm({
         return;
       }
       setStatus("error");
+      setTsReset((n) => n + 1);
     } catch {
       setStatus("error");
+      setTsReset((n) => n + 1);
     }
   }
 
@@ -224,6 +232,15 @@ export default function OptInForm({
           onChange={(e) => setCompany(e.target.value)}
         />
       </div>
+
+      <TurnstileWidget
+        onToken={(t) => {
+          tokenRef.current = t;
+        }}
+        resetKey={tsReset}
+        theme="light"
+        className="sm:col-span-2"
+      />
 
       <button
         type="submit"

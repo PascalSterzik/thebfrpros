@@ -60,16 +60,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  // Bot guard (BotID + minimum fill time), see src/lib/signupGuard.ts. A
-  // BotID hit gets a 403 so a wrongly flagged person still sees the retry
-  // message; a too-fast post is a script, so it gets the same fake success
-  // as the honeypot and learns nothing.
+  // Bot guard (Turnstile + BotID + minimum fill time), see
+  // src/lib/signupGuard.ts. A Turnstile or BotID failure gets a 403 so a
+  // wrongly flagged person still sees the retry message; a too-fast post is a
+  // script, so it gets the same fake success as the honeypot and learns nothing.
   const guard = await guardSignup(req, payload, "the-loading-wall");
   if (!guard.ok) {
-    if (guard.reason === "botid") {
-      return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
-    }
-    return NextResponse.json({ ok: true });
+    if (guard.reason === "too_fast") return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
   }
 
   const email = clamp(payload.email).toLowerCase();
