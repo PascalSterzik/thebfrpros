@@ -233,22 +233,22 @@ export default function OptInForm({
         />
       </div>
 
-      <TurnstileWidget
-        onToken={(t) => {
-          tokenRef.current = t;
-        }}
-        resetKey={tsReset}
-        theme="light"
-        className="sm:col-span-2"
-      />
-
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="mt-1 inline-flex w-full items-center justify-center rounded-lg bg-accent px-6 py-4 font-body text-base font-semibold uppercase tracking-wide text-white shadow-[0_14px_28px_-12px_rgba(173,26,39,0.55)] transition hover:bg-accent-deeper disabled:cursor-not-allowed disabled:opacity-70 sm:col-span-2"
-      >
-        {status === "sending" ? "Sending..." : cta}
-      </button>
+      <div className="sm:col-span-2">
+        <TurnstileWidget
+          onToken={(t) => {
+            tokenRef.current = t;
+          }}
+          resetKey={tsReset}
+          theme="light"
+        />
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="mt-1 inline-flex w-full items-center justify-center rounded-lg bg-accent px-6 py-4 font-body text-base font-semibold uppercase tracking-wide text-white shadow-[0_14px_28px_-12px_rgba(173,26,39,0.55)] transition hover:bg-accent-deeper disabled:cursor-not-allowed disabled:opacity-70 sm:col-span-2"
+        >
+          {status === "sending" ? "Sending..." : cta}
+        </button>
+      </div>
 
       {status === "error" && (
         <p role="alert" className="text-sm font-medium text-accent sm:col-span-2">

@@ -209,16 +209,14 @@ export default function NewsletterForm() {
         />
       </div>
 
-      <TurnstileWidget
-        onToken={(t) => {
-          tokenRef.current = t;
-        }}
-        resetKey={tsReset}
-        theme="dark"
-        className="sm:col-span-2"
-      />
-
       <div className="sm:col-span-2">
+        <TurnstileWidget
+          onToken={(t) => {
+            tokenRef.current = t;
+          }}
+          resetKey={tsReset}
+          theme="dark"
+        />
         <button
           type="submit"
           disabled={status === "sending"}
