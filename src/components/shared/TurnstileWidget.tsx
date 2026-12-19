@@ -70,7 +70,12 @@ export default function TurnstileWidget({ onToken, resetKey = 0, theme = "light"
           widgetId.current = ts.render(box.current, {
             sitekey: TURNSTILE_SITE_KEY,
             theme,
-            size: "flexible",
+            // §2026-12-19: fixed 300x65, not "flexible". In interaction-only
+            // mode the widget starts invisible and appears later; with
+            // "flexible" it kept the width it had while hidden and rendered
+            // squashed and unclickable in the opt-in pop-up (Pascal's phone),
+            // so the form could never send.
+            size: "normal",
             appearance: "interaction-only",
             callback: (t: string) => onTokenRef.current(t),
             "expired-callback": () => onTokenRef.current(null),
@@ -106,7 +111,8 @@ export default function TurnstileWidget({ onToken, resetKey = 0, theme = "light"
     }
   }, [resetKey]);
 
-  return <div ref={box} className={className} />;
+  // Centered, and never narrower than the 300px widget.
+  return <div ref={box} className={`flex justify-center ${className ?? ""}`} />;
 }
 
 // Waits briefly for the widget's token when the visitor submits before the

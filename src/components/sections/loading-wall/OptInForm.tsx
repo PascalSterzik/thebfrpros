@@ -36,7 +36,9 @@ import TurnstileWidget, { waitForToken } from "@/components/shared/TurnstileWidg
 //
 // The API key lives server-side only; this client never sees MailerLite.
 
-type Status = "idle" | "sending" | "error";
+// "check": Cloudflare showed its checkbox and it was not ticked yet, so there is
+// no token and the server would refuse the signup. Ask for the tick instead.
+type Status = "idle" | "sending" | "error" | "check";
 
 const THANK_YOU_PATH = "/the-loading-wall/thank-you";
 const FIELD =
@@ -88,6 +90,10 @@ export default function OptInForm({
 
     setStatus("sending");
     const turnstileToken = await waitForToken(() => tokenRef.current);
+    if (!turnstileToken) {
+      setStatus("check");
+      return;
+    }
     try {
       const res = await fetch("/api/the-loading-wall", {
         method: "POST",
@@ -249,6 +255,12 @@ export default function OptInForm({
           {status === "sending" ? "Sending..." : cta}
         </button>
       </div>
+
+      {status === "check" && (
+        <p role="alert" className="text-sm font-medium text-accent sm:col-span-2">
+          Please tick the box above to confirm you&apos;re human, then press the button again.
+        </p>
+      )}
 
       {status === "error" && (
         <p role="alert" className="text-sm font-medium text-accent sm:col-span-2">

@@ -103,7 +103,7 @@ export default function OptInModal({
               aria-modal="true"
               aria-label={heading}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md rounded-lg border border-line bg-white p-6 shadow-navy-lg outline-none sm:p-8"
+              className="relative w-full max-w-md rounded-lg border border-line bg-white p-5 shadow-navy-lg outline-none sm:p-8"
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
