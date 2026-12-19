@@ -4,32 +4,25 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import OptInForm from "./OptInForm";
 
-// Local, not imported from optInHash: that module now serves the live
-// scroll-to-form anchors and no longer exports this. Keeping the parked file
-// self-contained stops it from breaking the build again.
-const OPT_IN_HASH = "#get-the-guide";
+import { OPT_IN_ANCHOR } from "./optInHash";
 
-// NOT MOUNTED. §Pascal-2026-08-08: built, then dropped the same day in favour
-// of one inline form that the CTA buttons scroll to ("if we keep the form on
-// the page, we don't need the pop-up"). File kept in place, same convention as
-// StickyCTABar.tsx, so the modal can be restored by re-rendering it in
-// page.tsx and pointing OptInTrigger back at a "#get-the-guide-" hash.
-// NOTE if it ever is restored: it expects the OLD two-field OptInForm props,
-// and OptInForm now takes four fields, so re-check the panel width first.
+const OPT_IN_HASH = `#${OPT_IN_ANCHOR}`;
+
+// §Pascal-2026-12-19: MOUNTED again, and now the ONLY form on the page. Pascal:
+// the form should not sit on the page; you click a button and the form opens
+// in a pop-up. A visible form on arrival puts readers off; a button lets them
+// read first and ask for the guide once they want it. This reverses the
+// 2026-08-08 inline-form decision.
 //
 // Opt-in form in an overlay, opened by the URL hash. Modelled on
 // ConsultingFormOverlay so every trigger stays a plain server-rendered
-// <a href="#get-the-guide-...">: no section that wants a CTA has to become a
-// client component, and the browser back button closes the modal for free.
+// <a href="#optin-...">: no section that wants a CTA has to become a client
+// component, and the browser back button closes the modal for free.
 //
-// Scope (Pascal 2026-08-08): the HERO keeps its own inline form. On a squeeze
-// page taking cold paid traffic the visible form is part of the message, so
-// the one mechanism is not hidden behind a click. This modal serves the CTAs
-// BELOW the hero, which previously meant either a duplicated 224px form block
-// or nothing at all across a ~3000px stretch of the page.
-//
-// The hash suffix is passed through as the form's `location`, so the four
-// entry points stay distinguishable in GA4 and MailerLite.
+// The hash suffix stays in the URL while the pop-up is open; OptInForm reads
+// it on submit ("loading-wall-modal-via-<source>"), so each entry
+// point (header, hero, report, final CTA) stays distinguishable in GA4 and
+// MailerLite.
 
 export default function OptInModal({
   heading,
@@ -134,7 +127,7 @@ export default function OptInModal({
                   idPrefix="modal"
                   cta={cta}
                   microcopy={microcopy}
-                  location={`loading-wall-${source}`}
+                  location="loading-wall-modal"
                 />
               </div>
             </motion.div>

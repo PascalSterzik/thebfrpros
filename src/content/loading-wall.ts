@@ -25,8 +25,8 @@ export const LOADING_WALL = {
     cta: "GET THE GUIDE",
   },
 
-  // Opens from any CTA below the hero. Heading stays this short on purpose:
-  // the two fields and the button say the rest.
+  // The pop-up every CTA opens (§Pascal-2026-12-19: the only form on the page).
+  // Heading stays this short on purpose: the fields and the button say the rest.
   modal: {
     heading: "Where should we send it?",
     cta: "SEND ME THE FREE GUIDE",

@@ -3,9 +3,8 @@ import Image from "next/image";
 
 import LoadingWallHeader from "@/components/sections/loading-wall/LoadingWallHeader";
 import LoadingWallFooter from "@/components/sections/loading-wall/LoadingWallFooter";
-import OptInForm from "@/components/sections/loading-wall/OptInForm";
+import OptInModal from "@/components/sections/loading-wall/OptInModal";
 import OptInTrigger from "@/components/sections/loading-wall/OptInTrigger";
-import { OPT_IN_ANCHOR, OPT_IN_SOURCES } from "@/components/sections/loading-wall/optInHash";
 import Highlighted from "@/components/shared/Highlighted";
 import { LOADING_WALL } from "@/content/loading-wall";
 
@@ -26,12 +25,11 @@ import { LOADING_WALL } from "@/content/loading-wall";
 // hero scale (display-2xl/3xl), section H2s at the site section scale
 // (display-xl), and four highlighted phrases Pascal picked by hand.
 //
-// §Pascal-2026-08-08 (later, same day): ONE form on the page, in the hero.
-// Every other CTA (sticky header, after the hook, after the report, final CTA)
-// is a plain anchor that scrolls to it. A modal version was built first and
-// then dropped, Pascal: "if we keep the form on the page, we don't need the
-// pop-up". OptInModal.tsx is left in the tree unmounted, same convention as
-// StickyCTABar.tsx, so it can come back with a one-line restore.
+// §Pascal-2026-12-19: NO form on the page. Every CTA (sticky header, hero,
+// after the report, final CTA) is a button that opens the one form in a pop-up
+// (OptInModal). Pascal: a visible form on arrival puts readers off; a button
+// lets them read first and ask for the guide once they want it. Reverses the
+// 2026-08-08 "one inline form in the hero" decision.
 //
 // SEO: robots noindex, follow (paid/owned-traffic LP, not an SEO asset).
 // Excluded from src/app/sitemap.ts and never added to SITE_MENU_LINKS.
@@ -79,7 +77,7 @@ function StarRow() {
 }
 
 export default function LoadingWallPage() {
-  const { hero, hook, report, testimonials, trustBar, finalCta, header, footer } = LOADING_WALL;
+  const { hero, hook, report, testimonials, trustBar, finalCta, header, footer, modal } = LOADING_WALL;
 
   return (
     <>
@@ -98,22 +96,9 @@ export default function LoadingWallPage() {
 
               <p className="subhead mt-5 mx-auto max-w-2xl text-muted">{hero.subhead}</p>
 
-              {/* Zero-height jump targets, one per CTA below. They all land on
-                  the form, but each leaves its own hash so OptInForm can tell
-                  which button sent the visitor. scroll-mt clears the 60px
-                  sticky header, which would otherwise cover the form on
-                  arrival. */}
-              {OPT_IN_SOURCES.map((s) => (
-                <span key={s} id={`${OPT_IN_ANCHOR}-${s}`} className="block scroll-mt-28" />
-              ))}
-
-              <div className="mt-8 mx-auto w-full max-w-xl rounded-lg border border-line bg-white p-6 shadow-navy-lg sm:p-8">
-                <OptInForm
-                  idPrefix="hero"
-                  cta={hero.cta}
-                  microcopy={hero.microcopy}
-                  location="loading-wall-hero"
-                />
+              <div className="mt-8">
+                <OptInTrigger label={hero.cta} source="hero" />
+                <p className="mt-4 text-xs leading-relaxed text-muted">{hero.microcopy}</p>
               </div>
             </div>
           </div>
@@ -278,6 +263,7 @@ export default function LoadingWallPage() {
         privacyHref={footer.privacyHref}
       />
 
+      <OptInModal heading={modal.heading} cta={modal.cta} microcopy={modal.microcopy} />
     </>
   );
 }

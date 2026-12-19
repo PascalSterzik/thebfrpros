@@ -1,15 +1,13 @@
 import { OPT_IN_ANCHOR } from "./optInHash";
 
-// Styled anchor that scrolls to the one opt-in form in the hero.
+// Styled anchor that opens the opt-in pop-up (OptInModal).
 //
-// §Pascal-2026-08-08: was opening a modal; now it is a plain jump link. Pascal:
-// "if we keep the form on the page, we don't need the pop-up ... the other
-// buttons move you to the form." Simpler, and a CTA click is a high-intent move
-// TOWARD the form, so being scrolled there is not the disorientation it would
-// be for exploratory navigation. Stays a server component with no JS at all.
+// §Pascal-2026-12-19: back to the pop-up. The form is no longer on the page;
+// every button opens it in an overlay. Stays a server component with no JS:
+// the click only sets the URL hash, OptInModal reacts to it.
 //
-// `source` picks the marker id it lands on, which is how the signup stays
-// attributable to the button that produced it. See optInHash.ts.
+// `source` becomes the hash suffix, which is how the signup stays attributable
+// to the button that produced it. See optInHash.ts.
 
 export default function OptInTrigger({
   label,
