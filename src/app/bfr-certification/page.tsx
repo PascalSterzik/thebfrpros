@@ -25,7 +25,7 @@ import FAQSection from "@/components/sections/FAQSection";
 
 import { CERTIFICATION } from "@/content/certification";
 import { PriceProvider } from "@/components/shared/PriceContext";
-import { isSaleActive } from "@/lib/sale";
+import { currentSaleKey } from "@/lib/sale";
 
 // /certification, the standalone vendor-neutral campaign LP. Built for cold
 // paid traffic, ships robots `noindex, follow` + a canonical link to
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
 
 export default function CertificationPage() {
   return (
-    <PriceProvider onSale={isSaleActive()}>
+    <PriceProvider sale={currentSaleKey()}>
       {/* Section 0, stripped campaign header (the single persistent CTA) */}
       <StrippedHeader
         navCta={CERTIFICATION.header.navCta}

@@ -181,7 +181,7 @@ export default function ValueStackSection() {
             </p>
             {price.onSale && (
               <p className="small-caps-line text-accent">
-                {SALE.label}: {SALE.percentOff}% off. Ends {SALE.endLabel}
+                {price.saleLabel}: you save {price.savingsLabel}. Ends {SALE.endLabel}
               </p>
             )}
           </div>

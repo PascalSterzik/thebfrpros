@@ -29,12 +29,12 @@ import type { Variant } from "@/content/variants";
 import { buildSchemaGraph } from "@/lib/schema";
 import { SITE_MENU_LINKS } from "@/lib/menus";
 import { PriceProvider } from "@/components/shared/PriceContext";
-import { getPriceState, withCurrentPrice } from "@/lib/sale";
+import { getPriceState, withCurrentPrice, type SalePhaseKey } from "@/lib/sale";
 
-export default function VariantPage({ variant, onSale = false }: { variant: Variant; onSale?: boolean }) {
+export default function VariantPage({ variant, sale = null }: { variant: Variant; sale?: SalePhaseKey | null }) {
   // Sale state is decided once on the server (see src/lib/sale.ts) and shared
   // with every section through PriceProvider.
-  const price = getPriceState(onSale);
+  const price = getPriceState(sale);
   const faq = FAQ.map((item) => ({ ...item, a: withCurrentPrice(item.a, price) }));
   const schema = buildSchemaGraph({
     variantPath: variant.routePath,
@@ -46,7 +46,7 @@ export default function VariantPage({ variant, onSale = false }: { variant: Vari
   });
 
   return (
-    <PriceProvider onSale={onSale}>
+    <PriceProvider sale={sale}>
       {/* 1. Sticky header (Pascal-2026-05-13 retrofit: only the global header
           remains on the cert page. The earlier CertAnchorNav secondary bar
           was removed at Pascal's direction — single menu sitewide.) */}

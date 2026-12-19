@@ -6,7 +6,7 @@ import { BotIdClient } from "botid/client";
 import { GA_MEASUREMENT_ID } from "@/lib/constants";
 import "./globals.css";
 import SaleBanner from "@/components/shared/SaleBanner";
-import { isSaleActive } from "@/lib/sale";
+import { currentSaleKey } from "@/lib/sale";
 import { BOT_PROTECTED_ROUTES } from "@/lib/botProtectedRoutes";
 
 // Compacta Bold is The BFR Pros' brand display font (self-hosted from Assets/Fonts).
@@ -104,7 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {/* Site-wide sale bar (src/lib/sale.ts). Renders nothing outside the sale window. */}
-        <SaleBanner initialActive={isSaleActive()} />
+        <SaleBanner initialSale={currentSaleKey()} />
         {children}
         <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
       </body>

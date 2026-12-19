@@ -47,7 +47,7 @@ export default function PricingSection() {
           </motion.h2>
           {price.onSale && (
             <motion.p variants={fadeUp} className="mt-4 small-caps-line text-accent">
-              {SALE.label}: {SALE.percentOff}% off. Ends {SALE.endLabel}
+              {price.saleLabel}: save {price.savingsLabel} ({SALE.percentOff}% off). Ends {SALE.endLabel}
             </motion.p>
           )}
           <motion.p

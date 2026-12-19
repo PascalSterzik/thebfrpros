@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import VariantPage from "@/components/VariantPage";
 import { VARIANTS } from "@/content/variants";
-import { isSaleActive } from "@/lib/sale";
+import { currentSaleKey } from "@/lib/sale";
 
 const v = VARIANTS.v3;
 
@@ -28,5 +28,5 @@ export const metadata: Metadata = {
 };
 
 export default function GetCertifiedV3Page() {
-  return <VariantPage variant={v} onSale={isSaleActive()} />;
+  return <VariantPage variant={v} sale={currentSaleKey()} />;
 }

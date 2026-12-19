@@ -1,15 +1,15 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { getPriceState, type PriceState } from "@/lib/sale";
+import { getPriceState, type PriceState, type SalePhaseKey } from "@/lib/sale";
 
-// The server page decides once whether the sale is active and passes the
-// boolean down, so server HTML and client hydration always agree.
+// The server page decides once which sale phase is active (or none) and passes
+// the key down, so server HTML and client hydration always agree.
 // Default (no provider) = regular price, so every other page is unaffected.
-const PriceContext = createContext<PriceState>(getPriceState(false));
+const PriceContext = createContext<PriceState>(getPriceState(null));
 
-export function PriceProvider({ onSale, children }: { onSale: boolean; children: ReactNode }) {
-  return <PriceContext.Provider value={getPriceState(onSale)}>{children}</PriceContext.Provider>;
+export function PriceProvider({ sale, children }: { sale: SalePhaseKey | null; children: ReactNode }) {
+  return <PriceContext.Provider value={getPriceState(sale)}>{children}</PriceContext.Provider>;
 }
 
 export function usePrice(): PriceState {
