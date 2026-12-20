@@ -63,7 +63,7 @@ export const SALE = {
   // 33.85% off, rounded DOWN so the page never promises more than the real discount.
   percentOff,
   // Teachable sale product. Regular product stays in ENROLL_URL. Empty = no sale shows.
-  enrollUrl: "",
+  enrollUrl: "https://bfr-pros.teachable.com/purchase?product_id=6972931&affcode=626725_rzfv6exi",
   phases: PHASES,
   // Ends Jan 3 23:59:59 US Eastern (EST).
   endsAt: Date.parse("2027-01-04T00:00:00-05:00"),
