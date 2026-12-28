@@ -14,8 +14,11 @@ import { SALE, currentSaleKey, getSalePhaseByKey, type SalePhaseKey } from "@/li
 //   built pages follow the sale on their own.
 // - The countdown is a real deadline (the end of the whole sale, when the price
 //   goes back up), not invented urgency. It does not restart at a phase switch.
-// - Hidden on /bfr-certification: that paid landing page strips every exit link.
-const HIDDEN_ON = ["/bfr-certification"];
+// - Hidden on pages with exactly one exit: /bfr-certification (paid landing page)
+//   and the Loading Wall opt-in plus its thank-you page (Pascal, 2026-12-28). Those
+//   readers don't know BFR yet, so a certification sale only pulls them off the form.
+//   Add every new opt-in or squeeze page here.
+const HIDDEN_ON = ["/bfr-certification", "/the-loading-wall", "/the-loading-wall/thank-you"];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
